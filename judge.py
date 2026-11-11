@@ -54,7 +54,7 @@ def judge(r):
     return {"answer_ok": None, "reason_ok": None, "grounded": None, "rationale": f"채점 실패 {last}"}
 
 
-sheet = pd.read_csv("label_sheet_filled.csv", encoding="utf-8-sig", dtype=str).fillna("")
+sheet = pd.read_csv("judging/label_sheet_filled.csv", encoding="utf-8-sig", dtype=str).fillna("")
 rows = []
 for r in sheet.itertuples():
     j = judge(r)
@@ -64,10 +64,10 @@ for r in sheet.itertuples():
     print(r.label_id, j.get("answer_ok"), j.get("reason_ok"), j.get("grounded"), "|",
           str(j.get("rationale"))[:70], flush=True)
     time.sleep(1)
-pd.DataFrame(rows).to_csv("judge_results.csv", index=False, encoding="utf-8-sig")
+pd.DataFrame(rows).to_csv("judging/judge_results.csv", index=False, encoding="utf-8-sig")
 
 # ---- 사람 판정·자동 힌트와 비교 -------------------------------------------------
-key = pd.read_csv("label_key.csv", encoding="utf-8-sig", dtype=str).fillna("")
+key = pd.read_csv("judging/label_key.csv", encoding="utf-8-sig", dtype=str).fillna("")
 d = sheet.merge(pd.DataFrame(rows), on="label_id").merge(key[["label_id", "version", "id", "hint"]], on="label_id")
 
 

@@ -16,12 +16,12 @@ llm = init_chat_model(os.getenv("JUDGE_MODEL", "google_genai:gemini-3.8-flash"),
                       temperature=0, max_retries=2, timeout=90)
 RUBRIC = re.search(r'RUBRIC = """(.*?)"""', open("judge.py", encoding="utf-8").read(), re.S).group(1)
 
-RUNS = {"v2": "results_v3_v2_raw.jsonl", "v3": "results_v3_v3_raw.jsonl", "v4": "results_v3_v4_raw.jsonl",
-        "v5": "results_v3_v5_raw.jsonl", "v6": "results_v3_v6_raw.jsonl"}
-HOLD = {"v5": "holdout_v5_raw.jsonl", "v6": "holdout_v6_raw.jsonl"}
+RUNS = {"v2": "results/results_v3_v2_raw.jsonl", "v3": "results/results_v3_v3_raw.jsonl", "v4": "results/results_v3_v4_raw.jsonl",
+        "v5": "results/results_v3_v5_raw.jsonl", "v6": "results/results_v3_v6_raw.jsonl"}
+HOLD = {"v5": "results/holdout_v5_raw.jsonl", "v6": "results/holdout_v6_raw.jsonl"}
 CACHE = "judge_runs_cache.jsonl"
 
-items = {r["id"]: r for r in (json.loads(l) for l in open("eval_set_v2.jsonl", encoding="utf-8") if l.strip())}
+items = {r["id"]: r for r in (json.loads(l) for l in open("evalset/eval_set_v2.jsonl", encoding="utf-8") if l.strip())}
 cache = {}
 if os.path.exists(CACHE):
     cache = {r["key"]: r for r in (json.loads(l) for l in open(CACHE, encoding="utf-8") if l.strip())}
@@ -93,4 +93,4 @@ main_df = score(RUNS, lambda q: not q.startswith("C1"))        # 기존 41문항
 table(main_df, "기존 41문항 버전별 통과율 (채점관 기준)")
 hold_df = score(HOLD, lambda q: q.startswith("C1"))            # 보류 6문항
 table(hold_df, "보류 문항(C10~C15) 통과율")
-main_df.to_csv("judge_runs_main.csv", index=False, encoding="utf-8-sig")
+main_df.to_csv("judging/judge_runs_main.csv", index=False, encoding="utf-8-sig")

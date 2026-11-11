@@ -110,7 +110,7 @@ def save(items, records, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--set", default="eval_set_v2.jsonl")
+    ap.add_argument("--set", default="evalset/eval_set_v2.jsonl")
     ap.add_argument("--out", default="results_v3")
     ap.add_argument("--agent", default="agent_v2")
     ap.add_argument("--only", default="", help="쉼표로 구분한 id 접두어 (예: D,E01)")

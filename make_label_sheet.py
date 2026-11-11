@@ -1,9 +1,9 @@
 """사람 채점 시트 생성: v3·v4·v5 결과를 섞어 힌트·버전을 숨긴 시트와 정답 키 파일을 만든다."""
 import pandas as pd
 
-RUNS = {"v3": "results_v3_v3_label.csv",
-        "v4": "results_v3_v4_label.csv",
-        "v5": "results_v3_v5_label.csv"}
+RUNS = {"v3": "results/results_v3_v3_label.csv",
+        "v4": "results/results_v3_v4_label.csv",
+        "v5": "results/results_v3_v5_label.csv"}
 PASS = ("match", "ok")
 SAMPLE_FRAC = 0.4     # 힌트 통과 행 중 채점할 비율
 SEED = 42
@@ -28,7 +28,7 @@ sheet["human_answer_ok"] = ""
 sheet["human_reason_ok"] = ""
 sheet["human_notes"] = ""
 sheet.to_csv("label_sheet.csv", index=False, encoding="utf-8-sig")
-sample[["label_id", "version", "id", "type", "hint"]].to_csv("label_key.csv", index=False, encoding="utf-8-sig")
+sample[["label_id", "version", "id", "type", "hint"]].to_csv("judging/label_key.csv", index=False, encoding="utf-8-sig")
 
 print(f"채점할 행: {len(sheet)}개 (힌트 비통과 {int((~is_pass).sum())}개 전부 + 통과 {int(is_pass.sum() * SAMPLE_FRAC)}개 표본)")
 print("→ label_sheet.csv 를 엑셀로 열어 human_* 칸을 채우세요. label_key.csv 는 보지 마세요.")

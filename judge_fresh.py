@@ -17,11 +17,11 @@ llm = init_chat_model(os.getenv("JUDGE_MODEL", "google_genai:gemini-3.8-flash"),
 RUBRIC = re.search(r'RUBRIC = """(.*?)"""', open("judge.py", encoding="utf-8").read(), re.S).group(1)
 
 # RUNS / HOLD / CACHE 정의 부분을 다음으로 교체
-RUNS = {"v2": "fresh_v2_raw.jsonl", "v7": "fresh_v7_raw.jsonl"}
+RUNS = {"v2": "results/fresh_v2_raw.jsonl", "v7": "results/fresh_v7_raw.jsonl"}
 CACHE = "judge_fresh_cache.jsonl"
-HOLD = {"v5": "holdout_v5_raw.jsonl", "v6": "holdout_v6_raw.jsonl"}
+HOLD = {"v5": "results/holdout_v5_raw.jsonl", "v6": "results/holdout_v6_raw.jsonl"}
 
-items = {r["id"]: r for r in (json.loads(l) for l in open("eval_set_v2.jsonl", encoding="utf-8") if l.strip())}
+items = {r["id"]: r for r in (json.loads(l) for l in open("evalset/eval_set_v2.jsonl", encoding="utf-8") if l.strip())}
 cache = {}
 if os.path.exists(CACHE):
     cache = {r["key"]: r for r in (json.loads(l) for l in open(CACHE, encoding="utf-8") if l.strip())}
@@ -91,6 +91,6 @@ def table(df, title):
 
 fresh_df = score(RUNS, lambda q: q.startswith("F"))
 table(fresh_df, "새 문항(F01~F20) 통과율 (채점관 기준)")
-fresh_df.to_csv("judge_fresh.csv", index=False, encoding="utf-8-sig")
+fresh_df.to_csv("judging/judge_fresh.csv", index=False, encoding="utf-8-sig")
 print("\n[v7 실패 문항]")
 print(fresh_df[(fresh_df.version == "v7") & (~fresh_df["pass"])][["id", "type"]].to_string(index=False))

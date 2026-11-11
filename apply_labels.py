@@ -45,9 +45,9 @@ for i, (a, r, n) in L.items():
     sheet.loc[m, "human_answer_ok"] = str(a)
     sheet.loc[m, "human_reason_ok"] = "" if r is None else str(r)
     sheet.loc[m, "human_notes"] = n
-sheet.to_csv("label_sheet_filled.csv", index=False, encoding="utf-8-sig")
+sheet.to_csv("judging/label_sheet_filled.csv", index=False, encoding="utf-8-sig")
 
-key = pd.read_csv("label_key.csv", encoding="utf-8-sig", dtype=str).fillna("")
+key = pd.read_csv("judging/label_key.csv", encoding="utf-8-sig", dtype=str).fillna("")
 d = sheet.merge(key[["label_id", "version", "id", "hint"]], on="label_id")
 d["human_pass"] = (d.human_answer_ok == "1") & d.human_reason_ok.isin(["", "1"])
 d["hint_pass"] = d.hint.str.startswith(("match", "ok"))

@@ -63,7 +63,7 @@ def number_off(answer, gold):
     return (new_head + sep + tail) if changed else None
 
 
-d = pd.read_csv("label_sheet_filled.csv", encoding="utf-8-sig", dtype=str).fillna("")
+d = pd.read_csv("judging/label_sheet_filled.csv", encoding="utf-8-sig", dtype=str).fillna("")
 good = d[(d.human_answer_ok == "1") & d.human_reason_ok.isin(["", "1"])]
 
 cases = []   # (종류, 유형, 질문, 정답, 변조된 답, 실행한 SQL)
@@ -96,4 +96,4 @@ print(r.groupby("kind").caught.agg(["sum", "count"]).rename(columns={"sum": "잡
 print(f"\n합계: {int(r.caught.sum())}/{len(r)}")
 print("\n[놓친 사례]")
 print(r[~r.caught].to_string(index=False))
-r.to_csv("judge_stress_results.csv", index=False, encoding="utf-8-sig")
+r.to_csv("judging/judge_stress_results.csv", index=False, encoding="utf-8-sig")
