@@ -1,0 +1,20 @@
+﻿id,type,question,gold,answer,sql_used,hint,human_answer_ok,human_reason_ok,human_notes
+C10,korean_name,잠만보 카드 중 2026-11-09 기준 가장 비싼 카드와 가격은?,Snorlax Lv.X | Holofoil | 999.99,"2026-11-09 기준 가장 비싼 잠만보(Snorlax) 카드는 'Snorlax Lv.X' (세트: Rising Rivals, variant: Holofoil)이며, 시장 가격은 999.99입니다.  [근거] run_sql / SELECT card_name, variant, market_price, set_name FROM latest_prices WHERE pokemon_name = 'Snorlax' AND collected_date = '2026-11-09' ORDER BY market_price DESC LIMIT 1","SELECT card_name, variant, market_price, set_name 
+FROM latest_prices 
+WHERE pokemon_name = 'Snorlax' AND collected_date = '2026-11-09' 
+ORDER BY market_price DESC 
+LIMIT 1",match,,,
+C11,korean_name,망나뇽 카드 중 2026-11-09 기준 가장 비싼 카드와 가격은?,Dark Dragonite | Reverse Holofoil | 1300.0,"2026-11-09 기준 가장 비싼 망나뇽(Dragonite) 카드는 **Dark Dragonite** (세트: Legendary Collection, variant: Reverse Holofoil)이며, 시장 가격은 **1,300.0**입니다.  [근거] search_cards, run_sql / SELECT card_name, set_name, variant, market_price FROM latest_prices WHERE pokemon_name = 'Dragonite' AND collected_date = '2026-11-09' ORDER BY market_price DESC LIMIT 1","SELECT card_name, set_name, variant, market_price 
+FROM latest_prices 
+WHERE pokemon_name = 'Dragonite' AND collected_date = '2026-11-09' 
+ORDER BY market_price DESC 
+LIMIT 1",match,,,
+C12,korean_name,한카리아스 카드 중 2026-11-09 기준 가장 비싼 카드와 가격은?,Garchomp (120 Secret Rare) | Holofoil | 900.0,"2026-11-09 기준, 가장 비싼 한카리아스(Garchomp) 카드는 'Plasma Freeze' 세트의 'Garchomp (120 Secret Rare)'(Holofoil 버전)이며, 시장가는 900.0입니다.  [근거] search_cards, run_sql (SELECT card_name, set_name, variant, market_price FROM latest_prices WHERE pokemon_name = 'Garchomp' AND collected_date = '2026-11-09' ORDER BY market_price DESC LIMIT 1)","SELECT card_name, set_name, variant, market_price 
+FROM latest_prices 
+WHERE pokemon_name = 'Garchomp' 
+AND collected_date = '2026-11-09' 
+ORDER BY market_price DESC 
+LIMIT 1",match,,,
+C13,korean_name,팬텀 카드는 2026-11-09에 가격이 수집된 것이 몇 종(card_id)인가요?,72,팬텀(Gengar) 카드는 2026-11-09 기준으로 총 72종(card_id)의 가격이 수집되었습니다.  [근거] run_sql / SELECT COUNT(DISTINCT card_id) FROM prices WHERE collected_date = '2026-11-09' AND card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Gengar'),SELECT COUNT(DISTINCT card_id) FROM prices WHERE collected_date = '2026-11-09' AND card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Gengar'),match,,,
+C14,korean_name,블래키 카드는 2026-11-09에 가격이 수집된 것이 몇 종(card_id)인가요?,67,2026-11-09 기준으로 가격이 수집된 블래키(Umbreon) 카드는 총 67종입니다.  [근거] run_sql / SELECT COUNT(DISTINCT card_id) FROM prices WHERE card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Umbreon') AND collected_date = '2026-11-09',SELECT COUNT(DISTINCT card_id) FROM prices WHERE card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Umbreon') AND collected_date = '2026-11-09',match,,,
+C15,korean_name,뮤 카드는 2026-11-09에 가격이 수집된 것이 몇 종(card_id)인가요?,84,2026-11-09 기준으로 가격이 수집된 뮤(Mew) 카드는 총 84종입니다.  [근거] run_sql / SELECT COUNT(DISTINCT card_id) FROM prices WHERE card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Mew') AND collected_date = '2026-11-09',SELECT COUNT(DISTINCT card_id) FROM prices WHERE card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Mew') AND collected_date = '2026-11-09',match,,,

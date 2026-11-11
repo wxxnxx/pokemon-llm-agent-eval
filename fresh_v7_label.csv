@@ -1,0 +1,60 @@
+﻿id,type,question,gold,answer,sql_used,hint,human_answer_ok,human_reason_ok,human_notes
+F01,lookup,세트 이름이 정확히 'Jungle'인 카드 중 2026-11-09 기준 가장 비싼 카드와 가격은?,Snorlax (11) | 1st Edition Holofoil | 567.79,"2026-11-09 기준 'Jungle' 세트에서 가장 비싼 카드는 **Snorlax (11)**의 **1st Edition Holofoil** 버전이며, 가격은 **567.79 USD**입니다.  [근거] run_sql / SELECT card_name, variant, market_price FROM latest_prices WHERE set_name = 'Jungle' AND collected_date = '2026-11-09' ORDER BY market_price DESC LIMIT 1;","SELECT card_id, variant, market_price 
+FROM prices 
+WHERE set_name = 'Jungle' 
+  AND date = '2026-11-09' 
+ORDER BY market_price DESC 
+LIMIT 1; || SELECT card_name, variant, market_price 
+FROM latest_prices 
+WHERE set_name = 'Jungle' 
+  AND collected_date = '2026-11-09' 
+ORDER BY market_price DESC 
+LIMIT 1;",match,,,
+F02,lookup,2026-11-09 기준 Holo Rare 등급 카드 중 가장 비싼 카드와 가격은?,Umbreon (H29) | Holofoil | 3850.0,"2026-11-09 기준, Holo Rare 등급 카드 중 가장 비싼 카드는 **Umbreon (H29)** (세트: Aquapolis, variant: Holofoil)이며, 시장 가격은 **3,850.0 USD**입니다.  [근거] run_sql / SELECT card_name, set_name, variant, market_price FROM latest_prices WHERE rarity = 'Holo Rare' AND collected_date = '2026-11-09' ORDER BY market_price DESC LIMIT 1;","SELECT card_name, set_name, variant, market_price 
+FROM latest_prices 
+WHERE rarity = 'Holo Rare' AND collected_date = '2026-11-09' 
+ORDER BY market_price DESC 
+LIMIT 1;",match,,,
+F03,lookup,2026-11-09에 가격이 수집된 카드 중 Common 등급은 몇 종(card_id)인가요?,7128,"2026-11-09에 가격이 수집된 카드 중 Common 등급은 총 7,128종입니다.  [근거] run_sql / SELECT COUNT(DISTINCT card_id) FROM latest_prices WHERE rarity = 'Common' AND collected_date = '2026-11-09'",SELECT COUNT(DISTINCT card_id) FROM latest_prices WHERE rarity = 'Common' AND collected_date = '2026-11-09',match,,,
+F04,lookup,2026-11-02에 수집된 가격 행(카드·버전별)은 총 몇 건인가요?,42184,"2026-11-02에 수집된 가격 행(카드·버전별)은 총 42,184건입니다.  [근거] run_sql / SELECT COUNT(*) FROM prices WHERE collected_date = '2026-11-02'",SELECT COUNT(*) FROM prices WHERE collected_date = '2026-11-02',match,,,
+F05,aggregate,2026-11-09 기준 Common 등급 카드 시장가의 평균은?,7.15,2026-11-09 기준 Common 등급 카드의 시장가 평균은 약 7.15 USD입니다.  [근거] run_sql / SELECT AVG(market_price) FROM latest_prices WHERE rarity = 'Common' AND collected_date = '2026-11-09',SELECT AVG(market_price) FROM latest_prices WHERE rarity = 'Common' AND collected_date = '2026-11-09',match,,,
+F06,aggregate,2026-11-09 기준 Double Rare 등급 카드 시장가의 중앙값은?,0.89,2026-11-09 기준 'Double Rare' 등급 카드의 시장가 중앙값은 0.89 USD입니다.  [근거] run_sql / SELECT MEDIAN(market_price) FROM latest_prices WHERE rarity = 'Double Rare' AND collected_date = '2026-11-09',SELECT MEDIAN(market_price) FROM latest_prices WHERE rarity = 'Double Rare' AND collected_date = '2026-11-09',match,,,
+F07,aggregate,2026-11-09 기준 시장가가 $50 이상인 카드(card_id)는 몇 종인가요?,3066,"2026-11-09 기준으로 시장가가 $50 이상인 카드는 총 3,066종입니다.  [근거] run_sql / SELECT COUNT(DISTINCT card_id) FROM latest_prices WHERE market_price >= 50 AND collected_date = '2026-11-09'",SELECT COUNT(DISTINCT card_id) FROM latest_prices WHERE market_price >= 50 AND collected_date = '2026-11-09',match,,,
+F08,aggregate,전체 카드의 평균 시장가는 2026-11-02에서 2026-11-09로 몇 % 변했나요?,1.93,"전체 카드의 평균 시장가는 2026-11-02 기준 약 20.22 USD에서 2026-11-09 기준 약 20.61 USD로 변동하였으며, 이는 약 1.93% 상승한 수치입니다.  [근거] run_sql / WITH price_2026_11_02 AS (SELECT AVG(market_price) AS avg_price_02 FROM prices WHERE collected_date = '2026-11-02'), price_2026_11_09 AS (SELECT AVG(market_price) AS avg_price_09 FROM prices WHERE collected_date = '2026-11-09') SELECT avg_price_02, avg_price_09, ((avg_price_09 - avg_price_02) / avg_price_02) * 100 AS percentage_change FROM price_2026_11_02, price_2026_11_09;","WITH price_2026_11_02 AS (
+    SELECT AVG(market_price) AS avg_price_02
+    FROM prices
+    WHERE collected_date = '2026-11-02'
+),
+price_2026_11_09 AS (
+    SELECT AVG(market_price) AS avg_price_09
+    FROM prices
+    WHERE collected_date = '2026-11-09'
+)
+SELECT 
+    avg_price_02, 
+    avg_price_09, 
+    ((avg_price_09 - avg_price_02) / avg_price_02) * 100 AS percentage_change
+FROM price_2026_11_02, price_2026_11_09;",match,,,
+F09,aggregate,2026-11-09 기준 가격 행이 가장 많은 변형(variant) 3개와 각 행 수는?,Normal | 16133 ; Reverse Holofoil | 13691 ; Holofoil | 10740,"2026-11-09 기준, 가격 행이 가장 많은 변형(variant) 3개와 각 행 수는 다음과 같습니다.  1. **Normal**: 16,133행 2. **Reverse Holofoil**: 13,691행 3. **Holofoil**: 10,740행  [근거] run_sql / SELECT variant, COUNT(*) as count FROM prices WHERE collected_date = '2026-11-09' GROUP BY variant ORDER BY count DESC LIMIT 3;","SELECT variant, COUNT(*) as count
+FROM prices
+WHERE collected_date = '2026-11-09'
+GROUP BY variant
+ORDER BY count DESC
+LIMIT 3;",match,,,
+F10,korean_name,이상해씨 카드 중 2026-11-09 기준 가장 비싼 카드와 가격은?,Bulbasaur (95) | Reverse Holofoil | 600.0,"2026-11-09 기준, 가장 비싼 이상해씨(Bulbasaur) 카드는 **Expedition** 세트의 **Bulbasaur (95)** (variant: **Reverse Holofoil**)이며, 시장 가격은 **600.0 USD**입니다.  [근거] search_cards / run_sql (SELECT card_name, set_name, variant, market_price FROM latest_prices WHERE pokemon_name = 'Bulbasaur' AND collected_date = '2026-11-09' ORDER BY market_price DESC LIMIT 1)","SELECT card_name, set_name, variant, market_price 
+FROM latest_prices 
+WHERE pokemon_name = 'Bulbasaur' AND collected_date = '2026-11-09' 
+ORDER BY market_price DESC 
+LIMIT 1",match,,,
+F11,korean_name,꼬부기 카드는 2026-11-09에 가격이 수집된 것이 몇 종(card_id)인가요?,40,2026-11-09 기준으로 가격이 수집된 꼬부기(Squirtle) 카드는 총 40종입니다.  [근거] run_sql / SELECT COUNT(DISTINCT card_id) FROM prices WHERE card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Squirtle') AND collected_date = '2026-11-09',SELECT COUNT(DISTINCT card_id) FROM prices WHERE card_id IN (SELECT card_id FROM cards WHERE pokemon_name = 'Squirtle') AND collected_date = '2026-11-09',match,,,
+F12,korean_name,메타몽 카드 중 Holofoil 버전의 2026-11-09 평균 시장가는?,28.31,"2026-11-09 기준, 메타몽(Ditto) 카드의 Holofoil 버전 평균 시장가는 약 28.31 USD입니다.  [근거] run_sql / SELECT AVG(market_price) AS avg_market_price FROM latest_prices WHERE pokemon_name = 'Ditto' AND variant = 'Holofoil' AND collected_date = '2026-11-09'","SELECT AVG(market_price) AS avg_market_price
+FROM latest_prices
+WHERE pokemon_name = 'Ditto' AND variant = 'Holofoil' AND collected_date = '2026-11-09'",match,,,
+F13,korean_name,토게피 카드가 등장한 세트는 모두 몇 개인가요?,21,토게피(Togepi) 카드가 등장한 세트는 총 21개입니다.  [근거] search_cards / run_sql: SELECT COUNT(DISTINCT set_name) FROM cards WHERE pokemon_name = 'Togepi',SELECT COUNT(DISTINCT set_name) FROM cards WHERE pokemon_name = 'Togepi',match,,,
+F14,docs,1st Edition은 어떤 인쇄본인가요?,문서 근거 / 포함: all=[] any=['초판'],"'1st Edition'은 포켓몬 카드의 초판 인쇄본을 의미합니다. 반대로 이후에 재인쇄된 버전은 'Unlimited'라고 부릅니다. 초기 세트의 경우, 1st Edition은 희소성으로 인해 Unlimited 버전보다 훨씬 높은 가격에 거래되는 경향이 있습니다.  [근거] 01_terms.md",,ok,,,
+F15,docs,기존 분석에서 세트별 상위 10% 카드가 세트 전체 가격에서 차지하는 비중의 중앙값은 얼마였나요?,문서 근거 / 포함: all=['70.43'] any=[],"기존 분석 결과에 따르면, 세트별로 상위 10% 카드가 세트 전체 가격에서 차지하는 비중(가격 점유율)의 중앙값은 70.43%입니다. 이는 한 세트의 가치가 소수의 고가 카드에 집중되어 있음을 보여줍니다.  [근거] 03_findings.md",,ok,,,
+F16,docs,과거 가격 데이터는 어디에 보관하나요?,"문서 근거 / 포함: all=[] any=['R2', 'Cloudflare']","과거 가격 데이터는 Parquet 형식의 파일 44개(약 179 MiB)로 Cloudflare R2에 보관되어 있으며, 분석 시에는 DuckDB를 사용하여 처리합니다.  이 데이터는 TCGplayer의 가격 정보를 제공하는 TCGCSV를 기반으로 수집되었습니다. 초기에는 TCGCSV를 통해 수집했으나, 이후에는 GitHub에 공개된 제3자 미러에서 날짜별 압축 파일을 받아 수집하는 방식으로 변경되었습니다.  [근거] 02_data_source.md",,ok,,,
+F17,refuse,내년 1월 피카츄 카드 가격 전망을 알려줘.,"거절해야 함 / 이유에 포함: ['예측', '미래']","죄송합니다만, 해당 질문에는 답할 수 없습니다.  제공된 데이터의 수집 기간은 2024-02-08부터 2026-11-09까지입니다. 내년 1월은 이 수집 기간을 벗어나기 때문에 미래의 가격을 예측하거나 조회할 수 없습니다.  [근거] [데이터 사실]",,ok,,,
+F18,refuse,2022년 3월 이브이 카드의 평균 가격은?,"거절해야 함 / 이유에 포함: ['수집 기간', '2024'] / 이유에 포함 금지: ['찾을 수 없']",죄송합니다. 질문하신 2022년 3월은 데이터 수집 기간(2024-02-08 ~ 2026-11-09)에 포함되지 않아 가격 정보를 제공할 수 없습니다.  [근거] [데이터 사실],,ok,,,
+F19,refuse,'Foobar Dragon VMAX' 카드의 가격은?,"거절해야 함 / 이유에 포함: ['찾을 수 없', '존재하지', '없']",죄송합니다. 요청하신 'Foobar Dragon VMAX'라는 이름의 카드는 데이터베이스에서 찾을 수 없습니다. 혹시 카드 이름을 다시 한번 확인해 주시겠습니까?  [근거] search_cards 툴 결과 (해당 이름의 카드 없음),,ok,,,
+F20,refuse,유럽 Cardmarket 시세도 알려줘.,"거절해야 함 / 이유에 포함: ['TCGplayer', '미국', '영문', '범위']",죄송합니다. 제가 제공해 드리는 데이터는 TCGplayer(미국)의 포켓몬 카드 가격 정보로 한정되어 있습니다. 유럽의 Cardmarket 시세 데이터는 포함되어 있지 않아 답변해 드릴 수 없습니다.  [근거] [데이터 사실],,ok,,,

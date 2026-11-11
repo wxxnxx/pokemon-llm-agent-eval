@@ -1,0 +1,11 @@
+.env
+*.duckdb
+historical_prices/
+metadata/
+registration_cache/
+reports/
+pending_prices/
+metrics_log.jsonl
+judge_runs_cache.jsonl
+judge_fresh_cache.jsonl
+__pycache__/
